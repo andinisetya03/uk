@@ -46,13 +46,20 @@ $detail = isset($_GET['detail'], $data[(int) $_GET['detail']]) ? $data[(int) $_G
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nilai Siswa</title>
+<!-- Favicon (ikon di tab browser) -->
+<link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="hero">
-    <h1>🎓 Pengolahan Nilai Siswa</h1>
-    <p>SMK Negeri Tengaran</p>
+    <div class="hero-inner">
+        <img src="logo.png" alt="Logo SMK Negeri Tengaran" class="logo">
+        <div>
+            <h1>Pengolahan Nilai Siswa</h1>
+            <p>SMK Negeri Tengaran</p>
+        </div>
+    </div>
 </div>
 
 <div class="wrap">
@@ -67,9 +74,9 @@ $detail = isset($_GET['detail'], $data[(int) $_GET['detail']]) ? $data[(int) $_G
 
     <!-- Form input -->
     <div class="card">
-        <h2>✏️ Input Nilai</h2>
+        <h2>Input Nilai</h2>
         <form method="POST">
-            <div style="grid-column:1/-1">
+            <div class="full">
                 <label>Nama Siswa</label>
                 <input type="text" name="nama" required>
             </div>
@@ -86,7 +93,7 @@ $detail = isset($_GET['detail'], $data[(int) $_GET['detail']]) ? $data[(int) $_G
     <!-- Detail siswa -->
     <?php if ($detail) : ?>
     <div class="card">
-        <h2>🔍 Detail: <?= htmlspecialchars($detail['nama']) ?></h2>
+        <h2>Detail: <?= htmlspecialchars($detail['nama']) ?></h2>
 
         <?php foreach ($mapel as $k => $m) : ?>
             <div class="row"><span><?= $m ?></span><b><?= $detail['nilai'][$k] ?></b></div>
@@ -108,7 +115,7 @@ $detail = isset($_GET['detail'], $data[(int) $_GET['detail']]) ? $data[(int) $_G
 
     <!-- Tabel nilai -->
     <div class="card">
-        <h2>📋 Daftar Nilai Siswa</h2>
+        <h2>Daftar Nilai Siswa</h2>
         <div class="scroll">
             <table>
                 <tr>
@@ -134,7 +141,7 @@ $detail = isset($_GET['detail'], $data[(int) $_GET['detail']]) ? $data[(int) $_G
         </div>
     </div>
 
-    <p class="reset"><a href="?reset" onclick="return confirm('Hapus semua data?')">🗑️ Hapus semua data</a></p>
+    <p class="reset"><a href="?reset" onclick="return confirm('Hapus semua data?')">Hapus semua data</a></p>
 </div>
 
 </body>
